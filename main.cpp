@@ -11,11 +11,14 @@ int main() {
     std::cin >> c >> b;
     size_t count = 0;
     while (std::cin >> a) {
+        if (a > 0 && a > UINT_MAX / a) {
+            std::cerr << "Overflow occured\n";
+            return 2;
+        }
         count = count + isPyth(a, b, c);
         c = b;
         b = a;
     }
-
 
     if (std::cin.eof()) {
         std::cout << count;
